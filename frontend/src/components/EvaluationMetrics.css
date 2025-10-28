@@ -1,0 +1,122 @@
+.evaluation-metrics-container {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.evaluation-metrics-container h3 {
+  color: #333;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+
+.average-score {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.average-circle {
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+
+.average-circle svg {
+  width: 100%;
+  height: 100%;
+}
+
+.average-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.average-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #667eea;
+}
+
+.average-label {
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.metric-card {
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 10px;
+  transition: transform 0.2s;
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+}
+
+.metric-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.metric-icon {
+  font-size: 1.3rem;
+}
+
+.metric-label {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.metric-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.metric-bar {
+  flex: 1;
+  height: 10px;
+  background: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.metric-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.metric-value {
+  font-weight: 700;
+  color: #333;
+  font-size: 0.9rem;
+  min-width: 45px;
+  text-align: right;
+}
+
+.metric-description {
+  font-size: 0.8rem;
+  color: #666;
+  margin: 0;
+  line-height: 1.4;
+}
+
