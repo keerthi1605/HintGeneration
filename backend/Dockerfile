@@ -1,62 +1,44 @@
-# Backend Dockerfile for Django Hint Generation System
+# Backend Dockerfile — lightweight and production ready
 FROM python:3.11-slim
 
-# Set environment variables
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    DEBIAN_FRONTEND=noninteractive
+    DEBIAN_FRONTEND=noninteractive \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
 
-# Set work directory
 WORKDIR /app
 
-# Install system dependencies
-RUN apt-get update && apt-get install -y \
-    postgresql-client \
-    gcc \
-    python3-dev \
-    musl-dev \
+# Install dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
     libpq-dev \
     curl \
+    && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Python dependencies
-COPY requirements.txt .
-COPY requirements_production.txt .
-RUN pip install --upgrade pip && \
-    pip install --no-cache-dir -r requirements_production.txt
-RUN pip install --no-cache-dir -r requirements.txt
+# Copy and install requirements
+COPY requirements*.txt ./
+RUN pip install --upgrade pip setuptools wheel \
+ && pip install -r requirements_production.txt --no-cache-dir \
+ && pip install -r requirements.txt --no-cache-dir
 
-# Copy project files
+# Copy source code
 COPY . .
 
-# Create necessary directories
-RUN mkdir -p /app/staticfiles /app/media /var/log/django && \
-    chmod -R 755 /app/staticfiles /app/media /var/log/django
+# Create non-root user FIRST
+RUN useradd -m appuser
 
-# Collect static files (will be overridden by volume in production)
-RUN python manage.py collectstatic --noinput || true
+# Prepare directories with proper ownership
+RUN mkdir -p /app/staticfiles /app/media /var/log/django \
+ && chmod -R 755 /app/staticfiles /app/media /var/log/django \
+ && chown -R appuser:appuser /app /var/log/django  # 👈 ADD THIS LINE
 
-# Create a non-root user
-RUN useradd -m -u 1000 appuser && \
-    chown -R appuser:appuser /app /var/log/django
-
-# Switch to non-root user
 USER appuser
 
-# Expose port
 EXPOSE 8000
 
-# Health check
-HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
-    CMD curl -f http://localhost:8000/api/ || exit 1
+HEALTHCHECK CMD curl -f http://localhost:8000/api/ || exit 1
 
-# Run Gunicorn
-CMD ["gunicorn", \
-     "--bind", "0.0.0.0:8000", \
-     "--workers", "3", \
-     "--timeout", "300", \
-     "--access-logfile", "/var/log/django/gunicorn_access.log", \
-     "--error-logfile", "/var/log/django/gunicorn_error.log", \
-     "--log-level", "info", \
-     "hint_system.wsgi:application"]
-
+# Final run command (Gunicorn)
+CMD ["gunicorn", "hint_system.wsgi:application", "--bind", "0.0.0.0:8000"]
