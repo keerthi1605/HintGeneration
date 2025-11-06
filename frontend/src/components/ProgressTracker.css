@@ -1,26 +1,31 @@
 .progress-tracker-container {
-  background: white;
+  background: #fff8f0;
   border-radius: 12px;
   padding: 1.5rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 6px 20px rgba(155, 210, 228, 0.15);
+  border: 2px solid #d4edf9;
 }
 
 .progress-tracker-container h3 {
-  color: #333;
+  color: #2c3e50;
   margin-bottom: 1rem;
   font-size: 1.3rem;
+  font-weight: 600;
+  border-bottom: 2px solid #9bd2e4;
+  padding-bottom: 0.5rem;
 }
 
 .problem-info {
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid #f0f0f0;
+  border-bottom: 2px solid #d4edf9;
 }
 
 .problem-info h4 {
-  color: #333;
+  color: #2c3e50;
   margin-bottom: 0.5rem;
   font-size: 1.1rem;
+  font-weight: 600;
 }
 
 .difficulty-badge {
@@ -33,15 +38,18 @@
 }
 
 .difficulty-badge.easy {
-  background-color: #27ae60;
+  background: linear-gradient(135deg, #a8e6cf 0%, #7dcfa6 100%);
+  color: #2d5a3d;
 }
 
 .difficulty-badge.medium {
-  background-color: #f39c12;
+  background: linear-gradient(135deg, rgb(155, 210, 228) 0%, lightblue 100%);
+  color: #2c3e50;
 }
 
 .difficulty-badge.hard {
-  background-color: #e74c3c;
+  background: linear-gradient(135deg, #ffaaa5 0%, #ff6b6b 100%);
+  color: #7a2a2a;
 }
 
 .progress-stats {
@@ -56,12 +64,14 @@
   align-items: center;
   gap: 0.8rem;
   padding: 1rem;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: linear-gradient(135deg, #f8fdff 0%, #e6f3ff 100%);
   border-radius: 10px;
+  border: 1px solid #d4edf9;
 }
 
 .stat-icon {
   font-size: 1.8rem;
+  color: rgb(155, 210, 228);
 }
 
 .stat-content {
@@ -71,14 +81,14 @@
 
 .stat-label {
   font-size: 0.8rem;
-  color: #666;
+  color: #4a6572;
   font-weight: 500;
 }
 
 .stat-value {
   font-size: 1.3rem;
   font-weight: 700;
-  color: #333;
+  color: #2c3e50;
 }
 
 .status-indicator {
@@ -94,7 +104,7 @@
 
 .status-header span:first-child {
   font-weight: 600;
-  color: #666;
+  color: #4a6572;
 }
 
 .status-badge {
@@ -103,11 +113,12 @@
   color: white;
   font-size: 0.85rem;
   font-weight: 600;
+  background: linear-gradient(135deg, rgb(155, 210, 228) 0%, lightblue 100%);
 }
 
 .progress-bar {
   height: 12px;
-  background: #f0f0f0;
+  background: #e6f3ff;
   border-radius: 10px;
   overflow: hidden;
 }
@@ -116,6 +127,7 @@
   height: 100%;
   border-radius: 10px;
   transition: width 0.5s ease;
+  background: linear-gradient(135deg, rgb(155, 210, 228) 0%, lightblue 100%);
 }
 
 .time-info {
@@ -123,18 +135,18 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.8rem;
-  background: #f8f9fa;
+  background: #f8fdff;
   border-radius: 8px;
   margin-top: 1rem;
+  border: 1px solid #d4edf9;
 }
 
 .time-label {
   font-size: 0.9rem;
-  color: #666;
+  color: #4a6572;
 }
 
 .time-value {
   font-weight: 600;
-  color: #333;
+  color: #2c3e50;
 }
-

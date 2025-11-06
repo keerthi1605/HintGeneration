@@ -1,14 +1,18 @@
 .evaluation-metrics-container {
-  background: white;
+  background: #fff8f0;
   border-radius: 12px;
   padding: 1.5rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 6px 20px rgba(155, 210, 228, 0.15);
+  border: 2px solid #d4edf9;
 }
 
 .evaluation-metrics-container h3 {
-  color: #333;
+  color: #2c3e50;
   margin-bottom: 1.5rem;
   font-size: 1.3rem;
+  font-weight: 600;
+  border-bottom: 2px solid #9bd2e4;
+  padding-bottom: 0.5rem;
 }
 
 .average-score {
@@ -41,12 +45,12 @@
 .average-value {
   font-size: 2rem;
   font-weight: 700;
-  color: #667eea;
+  color: rgb(155, 210, 228);
 }
 
 .average-label {
   font-size: 0.9rem;
-  color: #666;
+  color: #4a6572;
   font-weight: 500;
 }
 
@@ -58,13 +62,15 @@
 
 .metric-card {
   padding: 1rem;
-  background: #f8f9fa;
+  background: #f8fdff;
   border-radius: 10px;
   transition: transform 0.2s;
+  border: 1px solid #d4edf9;
 }
 
 .metric-card:hover {
   transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(155, 210, 228, 0.2);
 }
 
 .metric-header {
@@ -76,11 +82,12 @@
 
 .metric-icon {
   font-size: 1.3rem;
+  color: rgb(155, 210, 228);
 }
 
 .metric-label {
   font-weight: 600;
-  color: #333;
+  color: #2c3e50;
   font-size: 0.95rem;
 }
 
@@ -94,7 +101,7 @@
 .metric-bar {
   flex: 1;
   height: 10px;
-  background: #e0e0e0;
+  background: #e6f3ff;
   border-radius: 10px;
   overflow: hidden;
 }
@@ -103,11 +110,12 @@
   height: 100%;
   border-radius: 10px;
   transition: width 0.5s ease;
+  background: linear-gradient(135deg, rgb(155, 210, 228) 0%, lightblue 100%);
 }
 
 .metric-value {
   font-weight: 700;
-  color: #333;
+  color: #2c3e50;
   font-size: 0.9rem;
   min-width: 45px;
   text-align: right;
@@ -115,8 +123,7 @@
 
 .metric-description {
   font-size: 0.8rem;
-  color: #666;
+  color: #4a6572;
   margin: 0;
   line-height: 1.4;
 }
-

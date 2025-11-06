@@ -1,6 +1,7 @@
+
 # Personalized Contextual Hint Generation System
 
-A Django-based system for generating intelligent, contextual hints for coding problems. The system uses OpenRouter's API to generate hints based on the problem statement, user's code, and their progress.
+A **Django-based system** for generating intelligent, contextual hints for coding problems. The system uses **OpenRouter's API** to generate hints based on the problem statement, user's code, and their progress.
 
 ## Features
 
@@ -13,51 +14,61 @@ A Django-based system for generating intelligent, contextual hints for coding pr
 
 ## Setup
 
-1. Clone the repository:
+### Clone the repository
+
 ```bash
 git clone <repository-url>
 cd Hint_Generation
-```
+````
 
-2. Create and activate a virtual environment:
+### Create and activate a virtual environment
+
 ```bash
 python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+source venv/bin/activate   # On Windows: venv\Scripts\activate
 ```
 
-3. Install dependencies:
+### Install dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Set up environment variables:
+### Set up environment variables
+
 ```bash
 cp .env.example .env
 # Edit .env with your OpenRouter API key
 ```
 
-5. Run migrations:
+### Run migrations
+
 ```bash
 python manage.py migrate
 ```
 
-6. Start the development server:
+### Start the development server
+
 ```bash
 python manage.py runserver
 ```
+
+---
 
 ## API Testing with Postman
 
 ### 1. Request a Hint
 
-**Endpoint:** `POST http://127.0.0.1:8000/api/hints/request_hint/`
+* **Endpoint:** `POST http://127.0.0.1:8000/api/hints/request_hint/`
 
-**Headers:**
-```
+#### Headers
+
+```http
 Content-Type: application/json
 ```
 
-**Body:**
+#### Body
+
 ```json
 {
     "user_id": 123,
@@ -70,7 +81,8 @@ Content-Type: application/json
 }
 ```
 
-**Response:**
+#### Response
+
 ```json
 {
     "hint": {
@@ -96,16 +108,20 @@ Content-Type: application/json
 }
 ```
 
+---
+
 ### 2. Check Auto-Trigger
 
-**Endpoint:** `POST http://127.0.0.1:8000/api/hints/check_auto_trigger/`
+* **Endpoint:** `POST http://127.0.0.1:8000/api/hints/check_auto_trigger/`
 
-**Headers:**
-```
+#### Headers
+
+```http
 Content-Type: application/json
 ```
 
-**Body:**
+#### Body
+
 ```json
 {
     "user_id": 123,
@@ -114,7 +130,8 @@ Content-Type: application/json
 }
 ```
 
-**Response (if hint should be triggered):**
+#### Response (if hint should be triggered)
+
 ```json
 {
     "should_trigger": true,
@@ -141,7 +158,8 @@ Content-Type: application/json
 }
 ```
 
-**Response (if hint should not be triggered):**
+#### Response (if hint should not be triggered)
+
 ```json
 {
     "should_trigger": false,
@@ -154,43 +172,55 @@ Content-Type: application/json
 }
 ```
 
+---
+
 ## Testing Workflow
 
-1. **First Request:**
-   - Send problem data with the first request
-   - System will create a new problem record
-   - Returns first hint and evaluation
+1. **First Request**
 
-2. **Subsequent Requests:**
-   - Only need to send problem_id (no need for problem data)
-   - System will use existing problem
-   - Returns next hint in sequence
+   * Send problem data with the first request
+   * System will create a new problem record
+   * Returns first hint and evaluation
 
-3. **Auto-Trigger:**
-   - System automatically checks if user is stuck
-   - Triggers hint if user has been inactive for 5 minutes and has 3+ failed attempts
-   - Returns hint with evaluation if triggered
+2. **Subsequent Requests**
+
+   * Only need to send `problem_id` (no need for problem data)
+   * System will use existing problem
+   * Returns next hint in sequence
+
+3. **Auto-Trigger**
+
+   * System automatically checks if user is stuck
+   * Triggers hint if user has been inactive for 5 minutes and has 3+ failed attempts
+   * Returns hint with evaluation if triggered
+
+---
 
 ## Error Handling
 
-- **400 Bad Request:** Missing required fields
-- **404 Not Found:** Problem not found and no problem data provided
+* `400 Bad Request`: Missing required fields
+* `404 Not Found`: Problem not found and no problem data provided
+
+---
 
 ## Development
 
-To modify the system:
+### Add New Hint Types
 
-1. **Add New Hint Types:**
-   - Update `HINT_TYPES` in `hints/models.py`
-   - Add corresponding prompt templates in `hints/prompts.py`
+1. Update `HINT_TYPES` in `hints/models.py`
+2. Add corresponding prompt templates in `hints/prompts.py`
 
-2. **Modify Hint Generation:**
-   - Update prompt templates in `hints/prompts.py`
-   - Adjust evaluation criteria in `hints/services.py`
+### Modify Hint Generation
 
-3. **Change Auto-Trigger Logic:**
-   - Modify `is_stuck()` method in `UserProgress` model
-   - Update thresholds in `hints/views.py`
+* Update prompt templates in `hints/prompts.py`
+* Adjust evaluation criteria in `hints/services.py`
+
+### Change Auto-Trigger Logic
+
+* Modify `is_stuck()` method in `UserProgress` model
+* Update thresholds in `hints/views.py`
+
+---
 
 ## Contributing
 
@@ -200,6 +230,17 @@ To modify the system:
 4. Push to the branch
 5. Create a Pull Request
 
+---
+
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details. 
+This project is licensed under the **MIT License** — see the LICENSE file for details.
+
+```
+
+---
+
+If you want, I can **also make a super clean “GitHub-ready” version** with **tables for API requests/responses** and **color-coded code blocks** to make it look professional.  
+
+Do you want me to do that?
+```

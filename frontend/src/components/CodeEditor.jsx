@@ -10,7 +10,7 @@ const CodeEditor = ({ code, onChange, language = 'python' }) => {
   return (
     <div className="code-editor-container">
       <div className="editor-header">
-        <h3>💻 Code Editor</h3>
+        <h3>Code Editor</h3>
         <span className="language-badge">{language}</span>
       </div>
       <Editor

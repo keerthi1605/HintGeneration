@@ -33,7 +33,7 @@ function App() {
         });
 
         if (response.should_trigger) {
-          toast.info('🤖 Auto-hint triggered!', {
+          toast.info('Auto-hint triggered!', {
             position: 'top-right',
             autoClose: 3000,
           });
@@ -160,7 +160,7 @@ function App() {
             <div className="workspace-grid">
               <div className="left-panel">
                 <div className="problem-description">
-                  <h3>📋 Problem Description</h3>
+                  <h3>Problem Description</h3>
                   <p>{problemData.description}</p>
                 </div>
 
@@ -181,7 +181,7 @@ function App() {
                       checked={autoCheckEnabled}
                       onChange={(e) => setAutoCheckEnabled(e.target.checked)}
                     />
-                    <span>🤖 Auto-check for hints</span>
+                    <span>Auto-check for hints</span>
                   </label>
                 </div>
 

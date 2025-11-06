@@ -25,7 +25,7 @@ const ProgressTracker = ({ userProgress, problemData }) => {
 
   return (
     <div className="progress-tracker-container">
-      <h3>📊 Your Progress</h3>
+      <h3>Your Progress</h3>
       
       {problemData && (
         <div className="problem-info">
@@ -38,7 +38,7 @@ const ProgressTracker = ({ userProgress, problemData }) => {
 
       <div className="progress-stats">
         <div className="stat-card">
-          <div className="stat-icon">🎯</div>
+          <div className="stat-icon"></div>
           <div className="stat-content">
             <span className="stat-label">Attempts</span>
             <span className="stat-value">{userProgress.attempts_count}</span>
@@ -46,7 +46,7 @@ const ProgressTracker = ({ userProgress, problemData }) => {
         </div>
 
         <div className="stat-card">
-          <div className="stat-icon">❌</div>
+          <div className="stat-icon"></div>
           <div className="stat-content">
             <span className="stat-label">Failed</span>
             <span className="stat-value">{userProgress.failed_attempts_count}</span>
@@ -54,7 +54,7 @@ const ProgressTracker = ({ userProgress, problemData }) => {
         </div>
 
         <div className="stat-card">
-          <div className="stat-icon">💡</div>
+          <div className="stat-icon"></div>
           <div className="stat-content">
             <span className="stat-label">Hint Level</span>
             <span className="stat-value">{userProgress.current_hint_level}/5</span>

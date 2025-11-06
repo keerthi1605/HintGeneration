@@ -5,12 +5,37 @@ from dotenv import load_dotenv
 # Load environment variables from .env file
 load_dotenv()
 
+
+###temp
+OPENROUTER_API_KEY = os.getenv('OPENROUTER_API_KEY')
+print(f"🔑 OpenRouter API Key loaded: {'✅ YES' if OPENROUTER_API_KEY else '❌ NO'}")
+if OPENROUTER_API_KEY:
+    print(f"   Key starts with: {OPENROUTER_API_KEY[:15]}...")
+    print(f"   Key length: {len(OPENROUTER_API_KEY)}")
+else:
+    print("   ❌ No API key found in environment variables")
+    print(f"   Available env vars: {[k for k in os.environ.keys() if 'OPENROUTER' in k or 'API' in k]}")
+
+##temp
+
+
+
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-your-secret-key-here'
+SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-fallback-key-for-dev')
+
+# ✅ FIXED: Proper API key loading
 OPENROUTER_API_KEY = os.getenv('OPENROUTER_API_KEY')
+if not OPENROUTER_API_KEY:
+    print("❌ CRITICAL: OPENROUTER_API_KEY not found in environment!")
+    
+# Debug output
+print(f"🔑 OpenRouter API Key: {'✅ Loaded' if OPENROUTER_API_KEY else '❌ Missing'}")
+
 # LangSmith API Key - try both variable names for compatibility
 LANGSMITH_API_KEY = os.getenv('LANGSMITH_API_KEY') or os.getenv('LANGCHAIN_API_KEY')
 

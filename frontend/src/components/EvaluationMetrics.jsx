@@ -10,35 +10,35 @@ const EvaluationMetrics = ({ evaluation }) => {
     {
       label: 'Safety Score',
       value: evaluation.safety_score,
-      icon: '🛡️',
+      icon: '',
       color: '#27ae60',
       description: 'How much of the solution is revealed',
     },
     {
       label: 'Helpfulness',
       value: evaluation.helpfulness_score,
-      icon: '🤝',
+      icon: '',
       color: '#3498db',
       description: 'How helpful the hint is',
     },
     {
       label: 'Quality',
       value: evaluation.quality_score,
-      icon: '⭐',
+      icon: '',
       color: '#9b59b6',
       description: 'Overall quality of the hint',
     },
     {
       label: 'Progress Alignment',
       value: evaluation.progress_alignment_score,
-      icon: '🎯',
+      icon: '',
       color: '#e67e22',
       description: 'How well it matches your level',
     },
     {
       label: 'Pedagogical Value',
       value: evaluation.pedagogical_value_score,
-      icon: '📚',
+      icon: '',
       color: '#e74c3c',
       description: 'Educational value',
     },
@@ -51,7 +51,7 @@ const EvaluationMetrics = ({ evaluation }) => {
 
   return (
     <div className="evaluation-metrics-container">
-      <h3>📈 Hint Evaluation Metrics</h3>
+      <h3>Hint Evaluation Metrics</h3>
       
       <div className="average-score">
         <div className="average-circle">
