@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: hint_generation_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-hint_generation_db}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - hint_network
+
+  backend:    # 👈 MUST be inside services!
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hint_generation_backend
+    restart: unless-stopped
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-your-secret-key}
+      DJANGO_SETTINGS_MODULE: hint_system.settings_production
+      DEBUG: "True"
+      DB_NAME: ${DB_NAME:-hint_generation_db}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-changeme}
+      DB_HOST: db
+      DB_PORT: 5432
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    networks:
+      - hint_network
+    command: >
+      sh -c "
+        python manage.py migrate &&
+        python manage.py runserver 0.0.0.0:8000
+      "
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - hint_network
+
+volumes:
+  postgres_data:
+
+networks:
+  hint_network:
+    driver: bridge
