@@ -240,7 +240,6 @@ This project is licensed under the **MIT License** — see the LICENSE file for 
 
 ---
 
-If you want, I can **also make a super clean “GitHub-ready” version** with **tables for API requests/responses** and **color-coded code blocks** to make it look professional.  
-
-Do you want me to do that?
-```
+## frontend .env 
+# .env (Frontend)
+REACT_APP_API_URL=http://3.108.108.66:8000/api
