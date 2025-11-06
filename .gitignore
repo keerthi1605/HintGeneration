@@ -1,0 +1,12 @@
+nul
+NUL
+aux
+AUX
+con
+prn
+*.log
+.DS_Store
+venv/
+.venv/
+__pycache__/
+*.pyc
